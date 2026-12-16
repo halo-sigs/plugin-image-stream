@@ -43,14 +43,18 @@ watch(
     <li
       v-for="source in SOURCES"
       :key="source.id"
-      class=":uno: flex cursor-pointer items-center gap-2 rounded-lg p-2 ring-1 ring-gray-200 transition-all hover:shadow-md"
-      :class="{ ':uno: !ring-gray-300 shadow': selectedSourceId === source.id }"
+      class=":uno: flex cursor-pointer items-center gap-2 rounded-lg bg-surface p-2 ring-1 ring-border transition-all hover:shadow-md"
+      :class="{ ':uno: !ring-primary shadow': selectedSourceId === source.id }"
       @click="selectedSourceId = source.id"
     >
-      <img :src="source.logo" class=":uno: size-8" />
+      <img
+        :src="source.logo"
+        class=":uno: size-8"
+        :class="{ ':uno: dark:invert': source.id === 'unsplash' }"
+      />
       <div
-        class=":uno: text-gray-600 font-semibold"
-        :class="{ ':uno: !text-gray-900': selectedSourceId === source.id }"
+        class=":uno: text-foreground-secondary font-semibold"
+        :class="{ ':uno: !text-foreground': selectedSourceId === source.id }"
       >
         {{ source.label }}
       </div>
