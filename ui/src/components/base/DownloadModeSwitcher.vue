@@ -64,7 +64,9 @@ function onPluginDetailModalClose() {
 </template>
 
 <style>
-.image-stream-checkbox-wrapper {
-  margin: 0 !important;
+@layer halo-plugins.image-stream {
+  .image-stream-checkbox-wrapper {
+    margin: 0 !important;
+  }
 }
 </style>

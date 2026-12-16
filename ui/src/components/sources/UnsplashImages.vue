@@ -235,27 +235,29 @@ watch(
 </template>
 
 <style scoped>
-.topics::-webkit-scrollbar-track-piece {
-  background-color: #f8f8f8;
-  -webkit-border-radius: 2em;
-  -moz-border-radius: 2em;
-  border-radius: 2em;
-}
+@layer halo-plugins.image-stream {
+  .topics::-webkit-scrollbar-track-piece {
+    background-color: #f8f8f8;
+    -webkit-border-radius: 2em;
+    -moz-border-radius: 2em;
+    border-radius: 2em;
+  }
 
-.topics::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
+  .topics::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
 
-.topics::-webkit-scrollbar-thumb {
-  background-color: #f2eaea;
-  background-clip: padding-box;
-  -webkit-border-radius: 2em;
-  -moz-border-radius: 2em;
-  border-radius: 2em;
-}
+  .topics::-webkit-scrollbar-thumb {
+    background-color: #f2eaea;
+    background-clip: padding-box;
+    -webkit-border-radius: 2em;
+    -moz-border-radius: 2em;
+    border-radius: 2em;
+  }
 
-.topics::-webkit-scrollbar-thumb:hover {
-  background-color: #bbb;
+  .topics::-webkit-scrollbar-thumb:hover {
+    background-color: #bbb;
+  }
 }
 </style>
