@@ -23,12 +23,13 @@ withDefaults(
 </script>
 <template>
   <VCard
-    :body-class="[':uno: !p-0 select-none']"
+    flush
+    hoverable
     :class="{
       ':uno: !ring-1 !ring-primary': checked,
       ':uno: pointer-events-none !cursor-not-allowed opacity-50': disabled
     }"
-    class=":uno: hover:shadow"
+    class=":uno: select-none"
   >
     <div class=":uno: group relative bg-surface">
       <div
@@ -58,7 +59,7 @@ withDefaults(
               class=":uno: size-6 cursor-pointer text-white opacity-0 transition-all hover:text-primary group-hover:opacity-100"
             />
 
-            <VTag v-if="bound" theme="primary">已转存</VTag>
+            <VTag v-if="bound" color="primary">已转存</VTag>
           </div>
         </div>
       </div>

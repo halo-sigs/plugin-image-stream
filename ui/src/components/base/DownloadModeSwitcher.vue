@@ -2,7 +2,7 @@
 import { useConfig, type BasicConfig } from '@/composables/use-config'
 import { PLUGIN_NAME } from '@/constants'
 import { consoleApiClient } from '@halo-dev/api-client'
-import { Toast } from '@halo-dev/components'
+import { Toast, VSwitch } from '@halo-dev/components'
 import { useQueryClient } from '@tanstack/vue-query'
 import { cloneDeep } from 'es-toolkit'
 import { set } from 'es-toolkit/compat'
@@ -47,13 +47,11 @@ function onPluginDetailModalClose() {
 }
 </script>
 <template>
-  <FormKit
+  <VSwitch
     v-tooltip="'勾选此选项后，会先上传到服务器，然后获得服务器的图片地址'"
-    type="checkbox"
     label="转存模式"
-    :model-value="basicConfig?.downloadMode?.enable"
-    :classes="{ outer: ':uno: !p-0 flex-none', wrapper: 'image-stream-checkbox-wrapper' }"
-    @input="onDownloadModeChange"
+    :model-value="Boolean(basicConfig?.downloadMode?.enable)"
+    @change="onDownloadModeChange"
   />
 
   <PluginDetailModal
@@ -62,11 +60,3 @@ function onPluginDetailModalClose() {
     @close="onPluginDetailModalClose"
   />
 </template>
-
-<style>
-@layer halo-plugins.image-stream {
-  .image-stream-checkbox-wrapper {
-    margin: 0 !important;
-  }
-}
-</style>

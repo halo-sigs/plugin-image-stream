@@ -4,7 +4,7 @@ import { IconUpload, VButton } from '@halo-dev/components'
 withDefaults(defineProps<{ loading: boolean }>(), { loading: false })
 </script>
 <template>
-  <VButton :loading="loading" size="sm" type="secondary">
+  <VButton :loading="loading" color="primary" size="sm">
     <template #icon>
       <IconUpload class=":uno: size-full" />
     </template>

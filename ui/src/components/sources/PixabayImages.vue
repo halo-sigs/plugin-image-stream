@@ -5,7 +5,8 @@ import { useImageControl } from '@/composables/use-image-control'
 import { DEFAULT_PER_PAGE } from '@/constants'
 import type { PixabayHit, PixabayResponse } from '@/types'
 import { getFileNameFromUrl } from '@/utils'
-import { Toast, VButton, VLoading } from '@halo-dev/components'
+import { Toast, VButton, VFilterDropdown, VLoading } from '@halo-dev/components'
+import type { FilterDropdownOption, FilterDropdownValue } from '@halo-dev/components'
 import type { AttachmentLike } from '@halo-dev/ui-shared'
 import { useQuery } from '@tanstack/vue-query'
 import axios, { AxiosError } from 'axios'
@@ -15,7 +16,7 @@ import DownloadModeSwitcher from '../base/DownloadModeSwitcher.vue'
 import ImageCard from '../base/ImageCard.vue'
 import ImageLayout from '../base/ImageLayout.vue'
 
-const IMAGE_TYPES = [
+const IMAGE_TYPES: FilterDropdownOption[] = [
   {
     label: '全部',
     value: 'all'
@@ -34,10 +35,7 @@ const IMAGE_TYPES = [
   }
 ]
 
-const CATEGORIES = [
-  {
-    label: '全部'
-  },
+const CATEGORIES: FilterDropdownOption[] = [
   {
     label: '背景',
     value: 'backgrounds'
@@ -120,7 +118,7 @@ const CATEGORIES = [
   }
 ]
 
-const ORDER_TYPES = [
+const ORDER_TYPES: FilterDropdownOption[] = [
   {
     label: '热门',
     value: 'popular'
@@ -160,12 +158,16 @@ const pixabayApiClient = new PixabayV1alpha1Api(
 
 const images = ref<PixabayHit[]>([])
 const keyword = ref('')
-const selectedImageType = ref('all')
-const selectedCategory = ref<string>()
-const selectedOrderType = ref('popular')
+const selectedImageType = ref<FilterDropdownValue>('all')
+const selectedCategory = ref<FilterDropdownValue>()
+const selectedOrderType = ref<FilterDropdownValue>('popular')
 const page = ref(1)
 
 const { isDownloadMode } = useConfig()
+
+function stringValue(value: FilterDropdownValue | undefined) {
+  return typeof value === 'string' ? value : undefined
+}
 
 const { isFetching } = useQuery({
   queryKey: [
@@ -181,9 +183,9 @@ const { isFetching } = useQuery({
       q: keyword.value,
       page: page.value,
       perPage: DEFAULT_PER_PAGE,
-      imageType: selectedImageType.value,
-      category: selectedCategory.value,
-      order: selectedOrderType.value,
+      imageType: stringValue(selectedImageType.value),
+      category: stringValue(selectedCategory.value),
+      order: stringValue(selectedOrderType.value),
       safesearch: 'true'
     })
     return data as PixabayResponse
@@ -254,14 +256,15 @@ watch(
   <div class=":uno: mb-4 flex flex-wrap items-center justify-between gap-4">
     <div class=":uno: flex flex-wrap items-center gap-3">
       <SearchInput v-model="keyword" />
-      <FilterDropdown v-model="selectedImageType" label="图像类型" :items="IMAGE_TYPES" />
-      <FilterDropdown
-        popper-class="[&_.v-popper\_\_inner]:max-h-[50vh]"
+      <VFilterDropdown v-model="selectedImageType" label="图像类型" :options="IMAGE_TYPES" />
+      <VFilterDropdown
         v-model="selectedCategory"
         label="类别"
-        :items="CATEGORIES"
+        :options="CATEGORIES"
+        show-clear-option
+        clear-label="全部"
       />
-      <FilterDropdown v-model="selectedOrderType" label="排序" :items="ORDER_TYPES" />
+      <VFilterDropdown v-model="selectedOrderType" label="排序" :options="ORDER_TYPES" />
     </div>
 
     <HasPermission :permissions="['system:attachments:manage']">
@@ -297,7 +300,7 @@ watch(
     </ImageLayout>
 
     <div v-if="images.length" class=":uno: mt-4 flex items-center justify-center">
-      <VButton :loading="isFetching" type="secondary" @click="page++">
+      <VButton :loading="isFetching" @click="page++">
         {{ isFetching ? '加载中...' : '加载更多' }}
       </VButton>
     </div>
