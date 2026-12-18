@@ -237,7 +237,7 @@ watch(
 <style scoped>
 @layer halo-plugins.image-stream {
   .topics::-webkit-scrollbar-track-piece {
-    background-color: #f8f8f8;
+    background-color: transparent;
     -webkit-border-radius: 2em;
     -moz-border-radius: 2em;
     border-radius: 2em;
@@ -249,7 +249,7 @@ watch(
   }
 
   .topics::-webkit-scrollbar-thumb {
-    background-color: #f2eaea;
+    background-color: var(--ui-scrollbar-thumb);
     background-clip: padding-box;
     -webkit-border-radius: 2em;
     -moz-border-radius: 2em;
@@ -257,7 +257,7 @@ watch(
   }
 
   .topics::-webkit-scrollbar-thumb:hover {
-    background-color: #bbb;
+    background-color: var(--ui-scrollbar-thumb-hover);
   }
 }
 </style>

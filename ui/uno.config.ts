@@ -37,8 +37,11 @@ function flattenColors(
   return result
 }
 
-const colorFallbacks = flattenColors(wind4Preset.theme.colors as Record<string, unknown>)
-const colorVarRE = /var\(--colors-([a-z0-9-]+)\)/g
+const colorFallbacks = flattenColors({
+  ...(wind4Preset.theme.colors as Record<string, unknown>),
+  ...(haloTheme.colors as Record<string, unknown>)
+})
+const colorVarRE = /var\(--colors-([A-Za-z0-9_-]+)\)/g
 
 const textSizes = {
   xs: ['var(--text-xs, 0.75rem)', 'var(--text-xs--line-height, 1rem)'],
@@ -119,7 +122,7 @@ export default defineConfig({
       if (typeof entry[1] === 'string') {
         entry[1] = entry[1].replace(
           colorVarRE,
-          (match, name: string) => colorFallbacks[name] ?? match
+          (match, name: string) => colorFallbacks[name.replace(/-DEFAULT$/, '')] ?? match
         )
       }
     }
