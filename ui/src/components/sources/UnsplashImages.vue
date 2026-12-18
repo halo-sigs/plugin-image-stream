@@ -3,14 +3,15 @@ import { UnsplashV1alpha1Api } from '@/api/generated'
 import { useConfig } from '@/composables/use-config'
 import { useImageControl } from '@/composables/use-image-control'
 import { UNSPLASH_DEFAULT_PER_PAGE } from '@/constants'
-import { Toast, VButton, VLoading } from '@halo-dev/components'
+import { Toast, VButton, VFilterDropdown, VLoading } from '@halo-dev/components'
+import type { FilterDropdownOption, FilterDropdownValue } from '@halo-dev/components'
 import type { AttachmentLike } from '@halo-dev/ui-shared'
 import { useQuery } from '@tanstack/vue-query'
 import axios, { AxiosError } from 'axios'
 import type { Basic as Photo } from 'unsplash-js/dist/methods/photos/types'
 import type { Photos } from 'unsplash-js/dist/methods/search/types/response'
 import type { Basic as Topic } from 'unsplash-js/dist/methods/topics/types'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import DownloadButton from '../base/DownloadButton.vue'
 import DownloadModeSwitcher from '../base/DownloadModeSwitcher.vue'
 import ImageCard from '../base/ImageCard.vue'
@@ -43,7 +44,7 @@ const emit = defineEmits<{
   (event: 'update:selected', attachments: AttachmentLike[]): void
 }>()
 
-const selectedTopicId = ref()
+const selectedTopicId = ref<FilterDropdownValue>()
 const images = ref<Photo[]>([])
 const page = ref(1)
 const keyword = ref('')
@@ -77,6 +78,13 @@ const { data: topics } = useQuery<Topic[] | undefined>({
   }
 })
 
+const topicOptions = computed<FilterDropdownOption[]>(() =>
+  (topics.value || []).map((topic) => ({
+    label: `${topic.title}(${topic.total_photos})`,
+    value: topic.id
+  }))
+)
+
 watch(
   () => selectedTopicId.value,
   () => {
@@ -99,7 +107,7 @@ const { isFetching } = useQuery({
       return (data as Photos).results || []
     }
 
-    if (!selectedTopicId.value) {
+    if (typeof selectedTopicId.value !== 'string') {
       return []
     }
 
@@ -176,19 +184,11 @@ watch(
   <div class=":uno: mb-4 flex flex-wrap items-center justify-between gap-4">
     <div class=":uno: flex flex-wrap items-center gap-3">
       <SearchInput v-model="keyword" />
-      <FilterDropdown
-        popper-class="[&_.v-popper\_\_inner]:max-h-[50vh]"
+      <VFilterDropdown
         v-if="!keyword"
         v-model="selectedTopicId"
         label="类别"
-        :items="[
-          ...(topics?.map((topic) => {
-            return {
-              label: `${topic.title}(${topic.total_photos})`,
-              value: topic.id
-            }
-          }) || [])
-        ]"
+        :options="topicOptions"
       />
     </div>
 
@@ -227,7 +227,7 @@ watch(
     </ImageLayout>
 
     <div v-if="images.length > 0" class=":uno: mt-4 flex items-center justify-center">
-      <VButton :loading="isFetching" type="secondary" @click="page++">
+      <VButton :loading="isFetching" @click="page++">
         {{ isFetching ? '加载中...' : '加载更多' }}
       </VButton>
     </div>

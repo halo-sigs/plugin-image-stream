@@ -150,7 +150,7 @@ watch(
     </ImageLayout>
 
     <div v-if="images.length" class=":uno: mt-4 flex items-center justify-center">
-      <VButton :loading="isFetching" type="secondary" @click="page++">
+      <VButton :loading="isFetching" @click="page++">
         {{ isFetching ? '加载中...' : '加载更多' }}
       </VButton>
     </div>
