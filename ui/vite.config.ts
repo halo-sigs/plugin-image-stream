@@ -5,7 +5,7 @@ import UnoCSS from 'unocss/vite'
 
 export default viteConfig({
   format: 'esm',
-  targetHaloVersion: '2.28.0-beta.4',
+  targetHaloVersion: '2.28.0',
   vite: {
     plugins: [UnoCSS()],
     resolve: {
